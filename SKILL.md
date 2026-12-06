@@ -2,7 +2,7 @@
 name: design-anything
 description: Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Design Anything
