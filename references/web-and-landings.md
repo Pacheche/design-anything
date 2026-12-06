@@ -4,6 +4,8 @@
 
 Every category has a natural climax: a booking page books, a shop sells, a tool demonstrates, a newsletter subscribes. Put the primary action where the visitor expects it and end the page on it; do not tack a generic email signup onto every page.
 
+When the page's job is to let people read, browse or work, put the content, search or main controls in the first viewport. Reserve a marketing hero for pages whose opening needs to explain or demonstrate an offer. See [Gemini Frontend Design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) (Apache-2.0).
+
 ## 2. Conversion-ready landing structure (optional blueprint)
 
 For a single-goal marketing or product landing page, cover the buyer's real questions in order (drop any block that lacks real evidence):

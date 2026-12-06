@@ -28,9 +28,11 @@ Name each direction in 2–4 words, state its palette role, type pairing, hero s
 
 If the project already has a design system, work through its tokens. For greenfield work, declare a `DESIGN.md` (or `:root` tokens) in three layers before building components:
 
-1. **Primitive tokens:** raw palette steps (prefer `oklch()` for perceptually uniform ramps), font stacks, spacing base (`4px` or `8px`), radius scale, elevation steps, motion durations and easing curves.
+1. **Primitive tokens:** raw palette steps (prefer `oklch()` for perceptually uniform ramps), font stacks, spacing base (`4px` or `8px`), radius scale, shadow levels, motion durations and easing curves.
 2. **Semantic tokens:** `--bg-canvas`, `--bg-surface`, `--bg-elevated`, `--text-primary`, `--text-secondary`, `--text-muted`, `--border-subtle`, `--border-strong`, `--accent-primary`, `--accent-hover`, `--status-success/warning/danger`.
 3. **Component tokens (only where needed):** button height/radius, input border/focus ring, card padding.
+
+For tools that share `DESIGN.md`, follow the [Google format spec](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (Apache-2.0). Put exact values in YAML and explain their use in Markdown. See [Atmospheric Glass](https://github.com/google-labs-code/design.md/blob/main/examples/atmospheric-glass/DESIGN.md) for component aliases that reference shared tokens.
 
 ## 4. Keep the bans, drop fixed recipes
 

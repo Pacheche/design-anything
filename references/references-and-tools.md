@@ -25,7 +25,7 @@ For recreating an authorized live site as a standalone Next.js/web app, inspect 
 
 ### Google Stitch MCP (`stitch-skills`)
 - Optional external workflow when the user has configured the Stitch MCP server (`https://stitch.googleapis.com/mcp`) with their own API key or OAuth.
-- Useful for generating initial screen explorations in Stitch, extracting a `DESIGN.md` token summary, and handing off structured screens to code.
+- Use Stitch to explore screens and hand them off to code. The optional Apache-2.0 Stitch skills can work from local files: [`/extract-design-md`](https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-design/skills/extract-design-md) drafts a `DESIGN.md` from existing frontend source, and [`/enhance-prompt`](https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-utilities/skills/enhance-prompt) expands a rough UI idea with screen structure and project tokens before generation.
 - Never assume Stitch MCP is installed or ask the user to paste API keys into chat or git; fall back to local HTML/CSS or framework prototyping when Stitch is absent.
 
 ### Uizze MCP (`uizze/uizze`, optional)
