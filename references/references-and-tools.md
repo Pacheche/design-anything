@@ -31,4 +31,7 @@ For recreating an authorized live site as a standalone Next.js/web app, inspect 
 ### Uizze MCP (`uizze/uizze`, optional)
 - Optional external library (`https://uizze.com/mcp`) for browsing real-world web and iOS product screens and design packs. Never block local design work on an account or paid MCP connection.
 
+### OpenDesign (`nexu-io/open-design`, optional)
+- Optional open-source, local-first collaborative AI design workspace (Apache-2.0) for building and reviewing prototypes, websites, apps, dashboards, slides and motion with a team on a shared design system.
+
 Synthesized from Taste Skill, Awesome DESIGN.md, Jakub Krehel's `build-design` & `explain-interface`, AI Website Cloner and Google Stitch Skills.
