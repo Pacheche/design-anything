@@ -2,7 +2,7 @@
 name: design-anything
 description: Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Design Anything
@@ -20,6 +20,8 @@ Paths are relative to this skill's folder. Load only the references the task nee
 | Direction, brand tokens, `DESIGN.md`, visual exploration or a new design system | `references/direction-and-systems.md` |
 | A website, landing page, marketing site or editorial redesign | `references/web-and-landings.md`, `references/direction-and-systems.md` |
 | UI surfaces, typography, color, layout, accessibility or product micro-copy | `references/interface-craft.md` |
+| Naming overlays, controls or screen transitions precisely (16 transition patterns) | `references/component-vocabulary.md` |
+| Faux product UI: hero or feature-card shots, bento grids, animated product demos | `references/product-illustrations.md`, `references/direction-and-systems.md` |
 | Animations, transitions, micro-interactions or animated product showcases | `references/motion-and-interaction.md` |
 | Exploring component variants, designing all states or stress-testing edge cases | `references/prototyping-and-states.md` |
 | Designing from a reference site, screenshot, Figma file or Google Stitch MCP | `references/references-and-tools.md` |

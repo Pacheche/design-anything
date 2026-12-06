@@ -28,4 +28,7 @@ For recreating an authorized live site as a standalone Next.js/web app, inspect 
 - Useful for generating initial screen explorations in Stitch, extracting a `DESIGN.md` token summary, and handing off structured screens to code.
 - Never assume Stitch MCP is installed or ask the user to paste API keys into chat or git; fall back to local HTML/CSS or framework prototyping when Stitch is absent.
 
+### Uizze MCP (`uizze/uizze`, optional)
+- Optional external library (`https://uizze.com/mcp`) for browsing real-world web and iOS product screens and design packs. Never block local design work on an account or paid MCP connection.
+
 Synthesized from Taste Skill, Awesome DESIGN.md, Jakub Krehel's `build-design` & `explain-interface`, AI Website Cloner and Google Stitch Skills.
