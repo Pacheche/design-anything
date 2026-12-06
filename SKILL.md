@@ -1,0 +1,67 @@
+---
+name: design-anything
+description: Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything.
+metadata:
+  version: "0.1.0"
+---
+
+# Design Anything
+
+Good design is a chain of deliberate decisions tied to one product, one audience and one job. Coding agents default to generic layouts because they skip art direction and jump straight to markup. This skill gives the agent a designer's workflow and a design engineer's craft: establish the brief, commit to a direction, build with exact visual and interaction tokens, prototype states and variants when needed, and verify the rendered result in a real browser.
+
+This skill **designs and builds**. To audit or strip AI slop from existing UI, copy or code, use `unslop-anything` (ideally as a final QA pass after building).
+
+## Route the request
+
+Paths are relative to this skill's folder. Load only the references the task needs.
+
+| You are designing | Read |
+|---|---|
+| Direction, brand tokens, `DESIGN.md`, visual exploration or a new design system | `references/direction-and-systems.md` |
+| A website, landing page, marketing site or editorial redesign | `references/web-and-landings.md`, `references/direction-and-systems.md` |
+| UI surfaces, typography, color, layout, accessibility or product micro-copy | `references/interface-craft.md` |
+| Animations, transitions, micro-interactions or animated product showcases | `references/motion-and-interaction.md` |
+| Exploring component variants, designing all states or stress-testing edge cases | `references/prototyping-and-states.md` |
+| Designing from a reference site, screenshot, Figma file or Google Stitch MCP | `references/references-and-tools.md` |
+| Mobile app screen (iOS, Android, React Native, Expo, Flutter, SwiftUI) | `references/mobile.md`, `references/interface-craft.md` |
+| Scroll-driven 3D experience, HTML presentation deck or editorial/architecture diagram | `references/special-formats.md` |
+| Pre-ship browser check and non-negotiable floor | `references/verification.md` |
+
+## Pick the surface mode first
+
+Every surface has a job that sets how much expression belongs on screen:
+
+- **Persuade** (landing, marketing, pricing): the visitor decides. Commit to a distinct direction, real imagery, a clear hierarchy and one primary action.
+- **Operate** (app, dashboard, editor, settings): the visitor finishes a task. Scanability, spatial clarity, fast feedback and platform conventions beat ornament; brand lives in precise details.
+- **Read** (docs, articles, changelog, help): the visitor understands. Measure (60–75 ch), typographic rhythm and navigation lead.
+- **Experience** (portfolio, gallery, interactive showcase, 3D scroll): the work leads from the first screen; chrome recedes.
+
+## Workflow
+
+1. **Read before asking.** Inspect existing brand files, `DESIGN.md`, theme tokens, component libraries and real assets first. Ask at most four concrete questions only for what the repo cannot answer (goal, audience, real assets/proof, tone or constraints).
+2. **Define the direction (`references/direction-and-systems.md`).** Name the product's job in one sentence, define the surface mode, and for new looks propose **three genuinely different directions** (different material, type character and hero structure — not three tints of the same layout). Wait for the user's pick unless they said "just do it".
+3. **Establish or reuse tokens.** Work through the project's existing design system when one exists. For greenfield work, write a compact token layer (`:root` CSS variables or `DESIGN.md`: primitive → semantic → component) before writing screens.
+4. **Build hero or core flow first.** Design around real content, real product screenshots and real data. Never invent testimonials, metrics, logos or claims.
+5. **Apply craft passes (`references/interface-craft.md`, `references/motion-and-interaction.md`).** Tighten optical alignment, concentric radii, typographic scale and wrapping, OKLCH color contrast, keyboard/ARIA accessibility, and purposeful motion with `prefers-reduced-motion`.
+6. **Prototype when uncertain (`references/prototyping-and-states.md`).** Use a variant picker when layout/density is open, a state-machine workbench for stateful components, and a hostile-scenario break page to stress-test long copy, empty states and narrow viewports.
+7. **Verify the floor and the render (`references/verification.md`).** Run the static floor checker:
+   ```bash
+   python3 <skill folder>/scripts/design_check.py <files or folders>
+   ```
+   (On Windows, use `py`.) Then open the rendered output at desktop (`1280x800`) and mobile (`390x844`), inspect contrast, focus, wrapping and overflow, and fix every Floor failure before handing back. Optionally run `unslop-anything` in detect mode as a final anti-slop check.
+
+## The Floor (non-negotiable)
+
+Never ship a build that violates any of these:
+
+1. **Tokenized styling:** colors and font families come from `:root` or the project's theme tokens, not scattered literals.
+2. **Real content only:** never invent metrics, testimonials, customer logos, case studies or fake form-success states.
+3. **Safe layout:** `overflow-x: clip` (never `overflow-x: hidden` on root or `100vw` widths that cause horizontal scroll); `minmax(0, 1fr)` on image-bearing grid tracks; `min-width: 0` on flex/grid text containers.
+4. **Accessible interaction:** visible `:focus-visible` on every interactive control, WCAG AA contrast (4.5:1 body, 3:1 large text/UI), and semantic HTML/ARIA.
+5. **Motion discipline:** never `transition: all`; never animate layout properties (`width`, `height`, `top`, `left`); always honor `prefers-reduced-motion: reduce`; keep content readable before JS loads.
+6. **First-screen integrity:** on a landing page, the headline, one clear value sentence and the primary action fit cleanly in `1280x800` without crowding; on mobile (`390px`), zero horizontal overflow and tap targets ≥ 44×44 px.
+7. **Brand wins over skill defaults:** a user-pinned palette, font, library or brand manual overrides any starting point in these references.
+
+## Template test
+
+Swap the product name for a competitor's. If the layout, visual moment and copy still fit without edits, the direction is too generic — sharpen the composition, imagery and signature detail before calling it done.

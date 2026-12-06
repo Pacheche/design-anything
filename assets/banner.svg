@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Design Anything: art direction, interface craft, motion, prototyping and verification for AI coding agents">
+  <rect width="1200" height="320" fill="#141413"/>
+  <g stroke="#262624" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="320"/>
+    <line x1="1120" y1="0" x2="1120" y2="320"/>
+    <line x1="0" y1="64" x2="1200" y2="64"/>
+    <line x1="0" y1="256" x2="1200" y2="256"/>
+  </g>
+  <rect x="80" y="64" width="12" height="192" fill="#E85D3F"/>
+  <text x="120" y="138" fill="#F5F3EE" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.8">Design Anything</text>
+  <text x="122" y="184" fill="#B5B2A8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="400">Art direction, design systems, interface craft, motion and prototyping for coding agents.</text>
+  <text x="122" y="226" fill="#E85D3F" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="500">WEB · MOBILE · DESIGN.md · MOTION · VARIANTS &amp; STATES · 3D · SLIDES · DIAGRAMS</text>
+</svg>

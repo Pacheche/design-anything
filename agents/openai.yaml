@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Anything"
+  short_description: "Design high-craft web, mobile, systems, slides and diagrams"
+  default_prompt: "Use $design-anything to design this."
