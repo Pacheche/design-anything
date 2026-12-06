@@ -17,7 +17,7 @@ Apply these design-engineering standards while building and polishing any web or
 
 ## 3. Color systems
 
-- **Perceptual ramps:** define ramps in `oklch()` so lightness steps feel even across hues. Derive dark mode by adjusting surface lightness and desaturating accents — never just invert hex values.
+- **Perceptual ramps:** define ramps in `oklch()` so lightness steps feel even across hues. Derive dark mode by adjusting surface lightness and desaturating accents; never just invert hex values.
 - **Semantic discipline:** reserve the primary accent for primary actions, active selection and focal moments. Status colors must tell the truth (red = error/destructive, amber = warning, green = positive).
 - **Contrast:** verify WCAG 2.2 AA (`4.5:1` normal text, `3:1` large text and UI controls/borders) in both light and dark themes. Set `color-scheme: light dark` on `<html>` so scrollbars and native controls match.
 

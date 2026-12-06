@@ -2,7 +2,7 @@
 
 ## 1. Build from the job
 
-Every category has a natural climax: a booking page books, a shop sells, a tool demonstrates, a newsletter subscribes. Put the primary action where the visitor expects it and end the page on it — do not tack a generic email signup onto every page.
+Every category has a natural climax: a booking page books, a shop sells, a tool demonstrates, a newsletter subscribes. Put the primary action where the visitor expects it and end the page on it; do not tack a generic email signup onto every page.
 
 ## 2. Conversion-ready landing structure (optional blueprint)
 
@@ -34,6 +34,6 @@ Before changing a single layout on a live or existing site:
 
 ## 5. Pre-launch essentials
 
-Check responsive behavior (`390px`, `768px`, `1280px`, `1920px` — cap and center the container so wide screens grow gutters instead of stretching line lengths), real form states (idle, submitting, success, validation error), 404 page, title/meta description, Open Graph tags and meaningful `alt` text.
+Check responsive behavior (`390px`, `768px`, `1280px`, `1920px`; cap and center the container so wide screens grow gutters instead of stretching line lengths), real form states (idle, submitting, success, validation error), 404 page, title/meta description, Open Graph tags and meaningful `alt` text.
 
 Synthesized from Hallmark, Elaya's landing-page-design and Editorial Taste.

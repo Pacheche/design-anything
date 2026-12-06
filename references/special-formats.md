@@ -1,6 +1,6 @@
 # Special visual formats (3D scroll, presentations, diagrams)
 
-Load only when the user specifically asks for one of these formats. Keep them self-contained, intentional and readable — never force a 3D world or heavy animation onto an ordinary marketing page or app.
+Load only when the user specifically asks for one of these formats. Keep them self-contained, intentional and readable; never force a 3D world or heavy animation onto an ordinary marketing page or app.
 
 ## 1. Scroll-driven 3D web experiences (Scroll World pattern)
 
@@ -19,7 +19,7 @@ Use when building a self-contained HTML slide deck (`16:9` default):
 ## 3. Editorial and architecture diagrams (Diagram Design / Archify pattern)
 
 Use when visualizing systems, workflows, sequences, data lineage, state machines or conceptual frameworks instead of generic Mermaid defaults:
-- **Truth first:** when diagramming real software, inspect the actual codebase/config before drawing any node or edge — never invent components or flows.
+- **Truth first:** when diagramming real software, inspect the actual codebase/config before drawing any node or edge; never invent components or flows.
 - **Clean inline SVG + HTML:** crisp geometry, flat or hairline surfaces (no muddy drop shadows), generous node padding, consistent arrow routing with zero overlapping labels, clear legend and directional flow (`LR` or `TD`).
 - **Explorable & exportable:** support light and dark themes via CSS variables, optional subtle trace/highlight on hover or click (respecting `prefers-reduced-motion`), and clean standalone SVG/PNG export.
 

@@ -9,11 +9,11 @@ Write a compact brief before proposing aesthetics:
 - **Surface mode:** Persuade, Operate, Read or Experience.
 - **Primary action:** the single thing the visitor came to do (book, buy, try, read, configure).
 - **Real assets:** actual screenshots, product photos, logos, brand colors, licensed photography or data. If an asset is missing, name the gap instead of inventing placeholder proof.
-- **Ground in the subject matter:** derive palette, typography, materials and the hero's lead object from the product's actual industry and vernacular — never reach for a generic SaaS template when the subject has its own visual world (adapted from Anthropic's `frontend-design` principle).
+- **Ground in the subject matter:** derive palette, typography, materials and the hero's lead object from the product's actual industry and vernacular. Never reach for a generic SaaS template when the subject has its own visual world (adapted from Anthropic's `frontend-design` principle).
 
 ## 2. Deal three genuinely different directions
 
-When the look is open, propose **three distinct directions** so consecutive projects never converge on one template. Vary them across material, typography character and hero architecture — never three color tints of the same layout:
+When the look is open, propose **three distinct directions** so consecutive projects never converge on one template. Vary them across material, typography character and hero architecture, never three color tints of the same layout:
 
 | Axis | Examples of real contrast |
 |---|---|

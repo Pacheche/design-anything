@@ -41,7 +41,7 @@ Every surface has a job that sets how much expression belongs on screen:
 ## Workflow
 
 1. **Read before asking.** Inspect existing brand files, `DESIGN.md`, theme tokens, component libraries and real assets first. Ask at most four concrete questions only for what the repo cannot answer (goal, audience, real assets/proof, tone or constraints).
-2. **Define the direction (`references/direction-and-systems.md`).** Name the product's job in one sentence, define the surface mode, and for new looks propose **three genuinely different directions** (different material, type character and hero structure — not three tints of the same layout). Wait for the user's pick unless they said "just do it".
+2. **Define the direction (`references/direction-and-systems.md`).** Name the product's job in one sentence, define the surface mode, and for new looks propose **three genuinely different directions** (different material, type character and hero structure, not three tints of the same layout). Wait for the user's pick unless they said "just do it".
 3. **Establish or reuse tokens.** Work through the project's existing design system when one exists. For greenfield work, write a compact token layer (`:root` CSS variables or `DESIGN.md`: primitive → semantic → component) before writing screens.
 4. **Build hero or core flow first.** Design around real content, real product screenshots and real data. Never invent testimonials, metrics, logos or claims.
 5. **Apply craft passes (`references/interface-craft.md`, `references/motion-and-interaction.md`).** Tighten optical alignment, concentric radii, typographic scale and wrapping, OKLCH color contrast, keyboard/ARIA accessibility, and purposeful motion with `prefers-reduced-motion`.
@@ -66,4 +66,4 @@ Never ship a build that violates any of these:
 
 ## Template test
 
-Swap the product name for a competitor's. If the layout, visual moment and copy still fit without edits, the direction is too generic — sharpen the composition, imagery and signature detail before calling it done.
+Swap the product name for a competitor's. If the layout, visual moment and copy still fit without edits, the direction is too generic: sharpen the composition, imagery and signature detail before calling it done.

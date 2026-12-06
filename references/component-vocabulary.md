@@ -38,7 +38,7 @@ When you write a brief or a prompt for another agent, use these names plus the b
 | 2 | **Modal / Sheet** | New task slides up from the bottom over dimmed context | Creating or editing a new item |
 | 3 | **Crossfade** | Outgoing view fades out as incoming view fades in | Sibling views at the same level |
 | 4 | **Tab switch** | Active indicator slides while content shifts laterally | Top-level or segmented tabs |
-| 5 | **Shared element** | Tapped photo or card expands seamlessly into the detail hero | Media galleries, cards → detail |
+| 5 | **Shared element** | Tapped photo or card expands directly into the detail hero | Media galleries, cards → detail |
 | 6 | **Icon zoom** | Screen opens expanding from its originating icon/button | App/tool launch from a trigger |
 | 7 | **Side drawer** | Navigation panel slides in from the left edge over scrim | Off-canvas navigation |
 | 8 | **Card flip** | Card rotates 180° in 3D to reveal the back face | Flashcards, explanations, specs |

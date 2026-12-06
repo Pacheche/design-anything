@@ -18,6 +18,6 @@ Mobile apps fail when agents ship a shrunk web dashboard inside a phone frame. R
 ## 3. Avoid web-slop on mobile
 
 - No hover-dependent interactions (tooltips on hover, hidden row actions that only appear on hover).
-- No cramped multi-column web tables on a 390 px screen — recompose as stacked cards or scannable list rows with clear primary/secondary hierarchy.
+- No cramped multi-column web tables on a 390 px screen: recompose as stacked cards or scannable list rows with clear primary/secondary hierarchy.
 - No marketing hero banners or decorative empty padding inside an **Operate** app screen: open directly into the user's current task and data.
 - Test on both a real-size narrow viewport (`375–390 pt`) and a large/tablet viewport, in light and dark mode, with real long strings and offline/empty/error states.
