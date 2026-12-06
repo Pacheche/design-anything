@@ -6,6 +6,7 @@ Studying strong interfaces sharpens taste; pasting one product's identity onto a
 - Study **3–5 references** for specific mechanisms (grid proportion, type scale, spacing rhythm, card anatomy, navigation structure) rather than cloning a single famous site.
 - Translate observed principles into the current project's own palette, typography, brand voice and real content.
 - If asked to explain how an existing site's effect or layout works, inspect its DOM, computed styles and interaction states (or measure from the screenshot when no browser is available) and separate observed mechanics from inference.
+- If the user asks for a reusable visual language, deliver an editable HTML canvas with tokens mapped to their roles, typographic specimens and isolated components or motion examples. Mark each value as measured from rendered styles, pixels or frames, or as estimated. Test the rules by making a new piece with original content and assets. Inspired by [extract-taste](https://github.com/ibelick/skills/tree/main/skills/extract-taste) (MIT).
 
 ## 2. Authorized screenshot-to-code or URL reconstruction
 
