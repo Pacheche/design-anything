@@ -2,7 +2,7 @@
 name: design-anything
 description: Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Design Anything
@@ -10,6 +10,17 @@ metadata:
 Good design is a chain of deliberate decisions tied to one product, one audience and one job. Coding agents default to generic layouts because they skip art direction and jump straight to markup. This skill gives the agent a designer's workflow and a design engineer's craft: establish the brief, commit to a direction, build with exact visual and interaction tokens, prototype states and variants when needed, and verify the rendered result in a real browser.
 
 This skill **designs and builds**. To audit or strip AI slop from existing UI, copy or code, use `unslop-anything` (ideally as a final QA pass after building).
+
+## What this skill can do (at a glance)
+
+If a user asks what this skill does or how to use it, summarize these capabilities simply:
+- **Art direction & design systems:** turn a brief into 3 genuinely different visual directions, a 3-layer token system and a `DESIGN.md` grounded in the product's real industry.
+- **Websites, landings & editorial redesigns:** job-first layouts, conversion blueprints, photography-led editorial pages and safe pre-redesign inventories.
+- **Interface & mobile craft:** concentric radii, layered shadows, optical alignment, typography/OpenType, OKLCH color ramps, WCAG 2.2 accessibility, product micro-copy, native iOS/Android ergonomics, exact component names and 16 named screen-transition patterns.
+- **Motion & product illustrations:** role-based curves/springs, mascot/carrier choreography, animated showcases and faux product UI hero shots.
+- **Prototyping workbenches:** 3-variant inline pickers, state-machine workbenches (empty, loading, error, etc.) and hostile-scenario break harnesses.
+- **Special formats & verification:** scroll-driven 3D sites (with fallbacks), self-contained HTML slide decks, clean inline-SVG editorial/architecture diagrams, optional Figma/Stitch/Uizze/OpenDesign workflows, plus the static Floor checker (`scripts/design_check.py`) and desktop/mobile browser checks.
+- **Open prompts:** when the user gives a vague request ("design something for X"), propose 3 concrete direction/format options with a recommendation before writing code.
 
 ## Route the request
 

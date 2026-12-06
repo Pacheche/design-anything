@@ -43,7 +43,7 @@ The skill loads references on demand so context stays lean:
 | [`product-illustrations.md`](references/product-illustrations.md) | Faux product UI stills, hero crops, feature grids, satellites and animated product walkthroughs |
 | [`motion-and-interaction.md`](references/motion-and-interaction.md) | Curves and springs by role, enters/exits, icon swaps, shared layout, drag, `prefers-reduced-motion` and animated product showcases |
 | [`prototyping-and-states.md`](references/prototyping-and-states.md) | Inline 3-variant picker, state-machine workbench (empty/loading/error/etc.) and hostile-scenario break harness |
-| [`references-and-tools.md`](references/references-and-tools.md) | Studying 3–5 references without cloning a brand, authorized screenshot/URL reconstruction, Figma and optional Google Stitch MCP |
+| [`references-and-tools.md`](references/references-and-tools.md) | Studying 3–5 references without cloning a brand, authorized screenshot/URL reconstruction, Figma and optional Stitch MCP, Uizze MCP and OpenDesign |
 | [`mobile.md`](references/mobile.md) | Native iOS (HIG) and Android (Material 3) ergonomics, safe areas, touch targets and avoiding web-slop on phones |
 | [`special-formats.md`](references/special-formats.md) | Scroll-driven 3D experiences (with fallbacks), self-contained HTML slide decks and clean inline-SVG editorial/architecture diagrams |
 | [`verification.md`](references/verification.md) | Static Floor checker, real-browser desktop (`1280×800`) and mobile (`390×844`) inspection, and handoff to `unslop-anything` |
