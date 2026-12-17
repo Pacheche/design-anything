@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Application documents · State rehearsal</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#132f2a,#ecfaf5);--paper:light-dark(#faf9f4,#11241f);--accent:light-dark(#006453,#8ce6cc)}
+body{overflow-wrap:anywhere;background:var(--paper);color:var(--ink);font:1.05rem/1.55 system-ui;margin:8vh auto;padding:0 5%;max-width:38rem}
+h1{line-height:1.1}article{border-top:1px solid;padding:1.2rem 0;overflow-wrap:anywhere}small{display:block;font-variant-numeric:tabular-nums}
+button{max-width:100%;overflow-wrap:anywhere;font:inherit;font-weight:600;min-height:48px;padding:.55em 1em;background:var(--accent);color:var(--paper);border:0;border-radius:.4em;margin:.5em 0}
+button:focus-visible{outline:3px solid;outline-offset:4px}button:enabled:hover{cursor:pointer;text-decoration:underline}
+button:active{opacity:.8}button:disabled{background:transparent;color:inherit;padding-inline:0}
+summary{cursor:pointer}progress{accent-color:var(--accent);width:100%}
+</style>
+<main><small>01 / APPLICATION · LOCAL SIMULATION</small><h1>Application documents</h1>
+<p>PDF only, up to 10 MB each. These two sample files stay on this page.</p>
+<button id="start">Upload both documents</button>
+<article><strong>Resume.pdf</strong><small>320 KB</small></article>
+<article><strong>Portfolio.pdf</strong><small>2.4 MB</small></article>
+<p role="status" id="summary"></p>
+<details><summary>How to test</summary><p>Activate twice rapidly. Only Portfolio should fail. Retry it once. Resume should still show one attempt. Reload to reset.</p></details></main>
+<script>
+const rows=[...document.querySelectorAll('article')], start=document.querySelector('#start');
+const summary=document.querySelector('#summary');
+let completed=0;
+function upload(row,i){
+ if(row.dataset.state==='sending'||row.dataset.state==='done')return;
+ const attempt=Number(row.dataset.attempt||0)+1;
+ row.dataset.attempt=attempt;row.dataset.state='sending';
+ const state=row.querySelector('div')||row.appendChild(document.createElement('div'));
+ state.innerHTML='<progress aria-label="Simulated upload"></progress><span>Sending · Attempt '+attempt+'</span>';
+ setTimeout(()=>{
+  if(i===1&&attempt===1){
+   row.dataset.state='failed';
+   state.innerHTML='<p>Connection lost. Portfolio was not saved.</p><button>Retry Portfolio.pdf</button>';
+   state.querySelector('button').onclick=()=>{summary.tabIndex=-1;summary.focus();upload(row,i);summary.textContent='Retrying Portfolio.pdf'};
+   summary.textContent='Resume saved. Retry Portfolio.pdf.';
+  }else{
+   row.dataset.state='done';state.textContent='Saved · Attempt '+attempt;
+   if(++completed===2){summary.textContent='Both documents saved in this simulation.';start.textContent='Completed'}
+  }
+ },i?1200:650);
+}
+start.onclick=()=>{if(start.disabled)return;start.disabled=true;start.textContent='Upload started';summary.textContent='Sending two documents';rows.forEach(upload)};
+</script></html>

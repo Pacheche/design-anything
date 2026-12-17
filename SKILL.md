@@ -1,8 +1,8 @@
 ---
 name: design-anything
-description: Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything.
+description: "Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything."
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Design Anything
@@ -48,6 +48,8 @@ Every surface has a job that sets how much expression belongs on screen:
 - **Operate** (app, dashboard, editor, settings): the visitor finishes a task. Scanability, spatial clarity, fast feedback and platform conventions beat ornament; brand lives in precise details.
 - **Read** (docs, articles, changelog, help): the visitor understands. Measure (60–75 ch), typographic rhythm and navigation lead.
 - **Experience** (portfolio, gallery, interactive showcase, 3D scroll): the work leads from the first screen; chrome recedes.
+
+For sign-in, uploads, purchasing, menus or data entry, use [task rehearsals](references/task-rehearsals.md) to test the primary action, partial failure and recovery before styling.
 
 ## Workflow
 
