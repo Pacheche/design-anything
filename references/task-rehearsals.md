@@ -6,6 +6,12 @@ Pick the closest case. Write the intended task, visible evidence, user consequen
 
 Separate account creation from returning access. Keep required factors, autofill and recovery. Give the submit action a specific verb. Leave the label visible after typing. Try a wrong password, slow response and two quick submits with the keyboard up. The user should know what is pending, keep safe input and reach a correction. Confirm only once after a real response.
 
+On a phone, when provider sign-in is supported and most people use it, lead with those buttons and collapse email into one more button that opens its own step. Drop the sign-in/register tabs if the flow can tell new and returning accounts apart. Keep the actions within thumb reach and the terms and privacy links at the foot. After a successful sign-in, a "Last used" label on that provider prevents duplicate accounts; store only the provider name on the device. Check the store's current rules on which providers must be offered. Keep email first when that is what the audience uses.
+
+## Two actions side by side
+
+One primary per section. When sign-in sits beside sign-up, give returning users a quiet but visible button and newcomers the filled one. Name the gain when it is true: verb, product, value ("Prueba Nova gratis" says more than "Registrarse"). Keep one grammatical voice across the interface: in Spanish do not pair an infinitive ("Ingresar") with an imperative ("Prueba"), and do not mix tú, vos and usted. Prefer the shorter label when both mean the same ("Ingresar" over "Iniciar sesión"), then test the bar at 320 px.
+
 ## Two uploads, one failure
 
 Open [the local simulation](../examples/upload-states.html) with a keyboard and at a narrow width. It never reads files. In production state type and size limits before selection, offer a picker as well as drop, highlight a valid drag target and reset on leave. Show name, size and per-file status. Use measured bytes or an indeterminate stage. Preserve the row when switching to success. Retry only the failed file. Test cancellation, late completion after retry and server-side deduplication separately.
@@ -13,6 +19,10 @@ Open [the local simulation](../examples/upload-states.html) with a keyboard and 
 ## Product and action hierarchy
 
 Group name with category and price with the buying action. Keep fees and installments visible before commitment. Let the discount support the price. Confirm an add with the updated count. A short centered title can work. Give paragraphs a stable reading edge in the language direction. Use common baselines for mixed sizes and align comparable quantities by decimal or trailing edge, keeping units attached.
+
+## Redesign a dashboard
+
+Ask which decision the screen supports, then edit in this order: even out spacing, remove the welcome banner and decorative color, bring the frequent actions to the top, delete figures already shown elsewhere, group what belongs together, and only then add color or detail. Give a button its exact scope ("View July report", not "Create report"). Recognizable merchant or category marks can speed up scanning; keep the text label. Move side navigation to the top only when the sections are few and stable. Check that every figure and action from the original is still reachable.
 
 ## Menus and states
 

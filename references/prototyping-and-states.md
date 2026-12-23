@@ -37,4 +37,16 @@ Before shipping a critical or reusable component, render it on a single scrollab
 
 Fix every observed clipping, overlap, horizontal scroll or lost focus ring, then remove the harness.
 
+### Break the flow, not only the component
+
+Run the ones that apply on a test account and check the stored result, not just the screen:
+
+- **Interrupt:** go back mid-payment, go offline mid-upload, close the app mid-onboarding, resume after a timeout on a slow connection.
+- **Repeat:** double-tap submit, use the same account on two devices, delete the account and sign up again with the same email.
+- **Odd input:** emoji in a name, a 5,000-word bio, an empty email, a password made of one space, a private-relay email shown as a name.
+- **Environment:** rotate, largest system text, dark mode, foldable or split screen, a different time zone (streaks and reminders), a right-to-left language with missing translations.
+- **Refusal:** deny every permission and still reach the main task.
+
+Fail the run on a duplicated charge or record, lost work, or a raw `undefined`, `null`, `NaN`, translation key or database error on screen.
+
 Synthesized from Jakub Krehel's `variant`, `state-machine` and `break` skills, and Emil Kowalski's `prototype`.

@@ -38,4 +38,26 @@ Before changing a single layout on a live or existing site:
 
 Check responsive behavior (`390px`, `768px`, `1280px`, `1920px`; cap and center the container so wide screens grow gutters instead of stretching line lengths), real form states (idle, submitting, success, validation error), 404 page, title/meta description, Open Graph tags and meaningful `alt` text.
 
+For a public site also check what visitors and crawlers meet outside the hero. Skip any item that does not apply and say why:
+
+- **Found:** unique title and description per page, canonical URL, `sitemap.xml`, a `robots.txt` that does not block public pages, structured data that matches visible content, favicon, no broken links, HTTPS redirect. Write pages around what customers actually search for, one intent per page.
+- **Reached:** contact details that work, forms with spam protection and a confirmation state, analytics that records the primary action. Ownership of the business profile and Search Console sits with the client.
+- **Lawful:** privacy and terms pages that describe the real data flows. If consent is needed, load trackers only after it, make rejecting as easy as accepting, leave boxes unchecked, and keep marketing consent separate from the terms. Legal text needs a qualified review.
+
+This is a check, not a feature list. Do not add a testimonial section, language picker, social buttons, dark mode or back-to-top button because a list says every site has one.
+
+### Search-led sites
+
+When search is a main source of visitors, settle the page map before the visual design:
+
+1. Collect queries from the client's Search Console, a keyword planner or real customer questions. Keep the source, country and date.
+2. Group them by intent and assign one page per intent. Merge pages that would compete for the same query.
+3. Give each page one clear `h1`, ordered subheadings, a direct answer near the top and links to the next decision.
+4. Prefer HTML delivered with its content, so it can be read without waiting for scripts.
+5. After launch, confirm that key pages are indexed and compare impressions and clicks over equal periods. A perfect audit score or a promised first place is not a result.
+
+### Pricing tables
+
+Help people choose. Show the amount charged, the billing period, taxes or fees and what changes between plans in the same order. Highlight a plan only with a reason you can state ("for teams of 5–20"). A per-day equivalent never replaces the amount charged. Do not add a decoy plan built to lose, an anchor plan nobody can buy, or a "Most chosen" label without data.
+
 Synthesized from Hallmark, Elaya's landing-page-design and Editorial Taste.

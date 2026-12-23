@@ -2,7 +2,7 @@
 name: design-anything
 description: "Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything."
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   author: Pacheche
   source: https://github.com/Pacheche/design-anything
 ---
@@ -21,6 +21,7 @@ If a user asks what this skill does or how to use it, summarize these capabiliti
 - **Interface & mobile craft:** concentric radii, layered shadows, optical alignment, typography/OpenType, OKLCH color ramps, WCAG 2.2 accessibility, product micro-copy, native iOS/Android ergonomics, exact component names and 16 named screen-transition patterns.
 - **Motion & product illustrations:** role-based curves/springs, mascot/carrier choreography, animated showcases and faux product UI hero shots.
 - **Prototyping workbenches:** 3-variant inline pickers, state-machine workbenches (empty, loading, error, etc.) and hostile-scenario break harnesses.
+- **Product readiness:** launch checks for apps with accounts, payments, uploads or AI: ownership and input tests, perceived speed, spending limits, consent and error visibility.
 - **Special formats & verification:** scroll-driven 3D sites (with fallbacks), self-contained HTML slide decks, clean inline-SVG editorial/architecture diagrams, optional Figma/Stitch/Uizze/OpenDesign workflows, plus the static Floor checker (`scripts/design_check.py`) and desktop/mobile browser checks.
 - **Open prompts:** when the user gives a vague request ("design something for X"), propose 3 concrete direction/format options with a recommendation before writing code.
 
@@ -40,6 +41,7 @@ Paths are relative to this skill's folder. Load only the references the task nee
 | Designing from a reference site, screenshot, Figma file or Google Stitch MCP | `references/references-and-tools.md` |
 | Mobile app screen (iOS, Android, React Native, Expo, Flutter, SwiftUI) | `references/mobile.md`, `references/interface-craft.md` |
 | Scroll-driven 3D experience, HTML presentation deck or editorial/architecture diagram | `references/special-formats.md` |
+| Accounts, saved data, payments, uploads or AI features; launch readiness, perceived speed, spending limits, consent | `references/product-readiness.md` |
 | Pre-ship browser check and non-negotiable floor | `references/verification.md` |
 
 ## Pick the surface mode first
@@ -51,7 +53,7 @@ Every surface has a job that sets how much expression belongs on screen:
 - **Read** (docs, articles, changelog, help): the visitor understands. Measure (60–75 ch), typographic rhythm and navigation lead.
 - **Experience** (portfolio, gallery, interactive showcase, 3D scroll): the work leads from the first screen; chrome recedes.
 
-For sign-in, uploads, purchasing, menus or data entry, use [task rehearsals](references/task-rehearsals.md) to test the primary action, partial failure and recovery before styling.
+For sign-in, paired actions, uploads, purchasing, menus or data entry, use [task rehearsals](references/task-rehearsals.md) to test the primary action, partial failure and recovery before styling. When a finished screen still feels cheap, check how its states connect in `references/motion-and-interaction.md` (section 3).
 
 ## Workflow
 
