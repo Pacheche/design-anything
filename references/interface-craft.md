@@ -17,9 +17,20 @@ Apply these design-engineering standards while building and polishing any web or
 
 ## 3. Color systems
 
-- **Perceptual ramps:** define ramps in `oklch()` so lightness steps feel even across hues. Derive dark mode by adjusting surface lightness and desaturating accents; never just invert hex values.
+- **Perceptual ramps:** define ramps in `oklch()` so lightness steps feel even across hues. Give dark mode its own values instead of inverting the light ones (see Dark mode below).
 - **Semantic discipline:** reserve the primary accent for primary actions, active selection and focal moments. Status colors must tell the truth (red = error/destructive, amber = warning, green = positive).
 - **Contrast:** verify WCAG 2.2 AA (`4.5:1` normal text, `3:1` large text and UI controls/borders) in both light and dark themes. Set `color-scheme: light dark` on `<html>` so scrollbars and native controls match.
+
+### Dark mode
+
+Percentages and hex values here are starting points: tune them to the brand, font and screen.
+
+- **Canvas:** default to a near-black grey (around `#0E0F12`) rather than `#000`; it softens the glare of light text and leaves room for darker and lighter layers. Pure black is still a valid deliberate choice, such as an OLED theme, a media viewer or a brand that owns it.
+- **Elevation:** dark shadows barely register on a dark canvas, so make each raised layer a step lighter (e.g. `#1A1C21` on `#0E0F12`) and add a 1 px light hairline at roughly 8–10%. That hairline only decorates: an input or control whose edge is needed to identify it still requires `3:1`.
+- **Text:** soften pure white and keep the hierarchy: about 87% white for titles and body, about 60% for secondary text. Prefer opaque tokens when text crosses images or several surfaces, since alpha text changes with whatever is behind it.
+- **Accents:** lower the chroma of neon light-mode accents, then choose the label color by measurement. White on a bright green can fall near `1.4:1`; a calmer green with a dark label can pass comfortably.
+- **Weight:** light text on dark tends to look heavier. Compare both themes side by side and, if titles look bolder, drop one step (600 → 500) when the font has that weight. Do not thin small or already light text.
+- **Measure the composite:** compute contrast from the final color after opacity is blended over the actual surface, on every elevation level and in hover, disabled and selected states.
 
 ## 4. Layout and adaptivity
 

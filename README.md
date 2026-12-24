@@ -38,7 +38,7 @@ The skill loads references on demand so context stays lean:
 |---|---|
 | [`direction-and-systems.md`](references/direction-and-systems.md) | Brief-first workflow, 3 divergent directions, 3-layer token systems (`primitive → semantic → component`) and `DESIGN.md` |
 | [`web-and-landings.md`](references/web-and-landings.md) | Job-first websites, conversion landing blueprint, photography-led editorial design and pre-redesign inventory |
-| [`interface-craft.md`](references/interface-craft.md) | Concentric radii, layered shadows, optical alignment, typography & OpenType, OKLCH color ramps, resilient layouts, WCAG 2.2 accessibility and product micro-copy |
+| [`interface-craft.md`](references/interface-craft.md) | Concentric radii, layered shadows, optical alignment, typography & OpenType, OKLCH color ramps, dark mode, resilient layouts, WCAG 2.2 accessibility and product micro-copy |
 | [`component-vocabulary.md`](references/component-vocabulary.md) | Exact overlay/control names and 16 screen-transition patterns (push, modal, shared element, collapsing header, etc.) |
 | [`product-illustrations.md`](references/product-illustrations.md) | Faux product UI stills, hero crops, feature grids, satellites and animated product walkthroughs |
 | [`motion-and-interaction.md`](references/motion-and-interaction.md) | Curves and springs by role, enters/exits, icon swaps, shared layout, drag, `prefers-reduced-motion` and animated product showcases |

@@ -2,7 +2,7 @@
 name: design-anything
 description: "Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything."
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   author: Pacheche
   source: https://github.com/Pacheche/design-anything
 ---
@@ -18,7 +18,7 @@ This skill **designs and builds**. To audit or strip AI slop from existing UI, c
 If a user asks what this skill does or how to use it, summarize these capabilities simply:
 - **Art direction & design systems:** turn a brief into 3 genuinely different visual directions, a 3-layer token system and a `DESIGN.md` grounded in the product's real industry.
 - **Websites, landings & editorial redesigns:** job-first layouts, conversion blueprints, photography-led editorial pages and safe pre-redesign inventories.
-- **Interface & mobile craft:** concentric radii, layered shadows, optical alignment, typography/OpenType, OKLCH color ramps, WCAG 2.2 accessibility, product micro-copy, native iOS/Android ergonomics, exact component names and 16 named screen-transition patterns.
+- **Interface & mobile craft:** concentric radii, layered shadows, optical alignment, typography/OpenType, OKLCH color ramps, dark mode, WCAG 2.2 accessibility, product micro-copy, native iOS/Android ergonomics, exact component names and 16 named screen-transition patterns.
 - **Motion & product illustrations:** role-based curves/springs, mascot/carrier choreography, animated showcases and faux product UI hero shots.
 - **Prototyping workbenches:** 3-variant inline pickers, state-machine workbenches (empty, loading, error, etc.) and hostile-scenario break harnesses.
 - **Product readiness:** launch checks for apps with accounts, payments, uploads or AI: ownership and input tests, perceived speed, spending limits, consent and error visibility.

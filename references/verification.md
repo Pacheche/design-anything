@@ -16,7 +16,7 @@ Use Playwright CLI (`playwright-cli`), or whatever browser tool is available in 
 
 1. **Desktop (`1280×800` and `1440×900`):** verify first-screen composition (headline, value sentence, primary CTA and lead visual visible without awkward cropping), container cap on wide screens, visual balance, image sharpness and font loading (`document.fonts.ready`).
 2. **Mobile (`390×844`):** verify zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`), readable body type, clean image crops and tap targets ≥ 44×44 px.
-3. **Interactive states:** exercise keyboard `Tab` order and `:focus-visible` rings, open/close menus and modals, test form validation/error states, and toggle `prefers-reduced-motion: reduce` plus dark mode if supported.
+3. **Interactive states:** exercise keyboard `Tab` order and `:focus-visible` rings, open/close menus and modals, test form validation/error states, and toggle `prefers-reduced-motion: reduce` plus dark mode if supported. In dark mode, confirm raised surfaces stay distinguishable without their shadows and measure text and button contrast on the final blended colors.
 4. **No console or asset errors:** confirm zero broken images (`naturalWidth > 0`), zero failed font loads and zero uncaught runtime errors.
 
 If no browser or renderer is available in the environment, explicitly list every visual and runtime check under `Not checked:` in your handoff.
