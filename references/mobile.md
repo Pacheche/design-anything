@@ -12,6 +12,7 @@ Mobile apps fail when agents ship a shrunk web dashboard inside a phone frame. R
 
 - **Touch targets:** minimum `44×44 pt` (iOS) / `48×48 dp` (Android) with at least `8 pt/dp` spacing between adjacent interactive controls.
 - **Thumb zone:** place primary actions and frequent navigation in the bottom third of the screen; reserve the top bar for context, back navigation and low-frequency overflow actions.
+- **Selection is not action:** a tab bar's pill, underline, dot or expanding label says "you are here"; a raised center button does something or opens actions. Give them different shapes, never let the action button take the selected state, and keep labels visible unless every icon is unmistakable. The indicator follows the current route, including after Back or a deep link.
 - **Safe areas & keyboard:** always respect top status bar / notch / Dynamic Island, bottom home indicator and on-screen keyboard (`KeyboardAvoidingView` / `imePadding`); never pin a primary CTA where the keyboard or system gesture bar covers it.
 - **Typography & Dynamic Type:** minimum `15–17 pt` body text, `11–12 pt` floor for auxiliary captions; support OS font scaling without clipping buttons or overlapping rows.
 

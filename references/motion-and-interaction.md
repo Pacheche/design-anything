@@ -42,9 +42,33 @@ An interface can look finished and still feel cheap because states swap in one f
 | Text toolbar | Anchor to the selection bounds and follow them | Stays in the viewport and does not cover the selected text |
 | Dragging several files | Gather them into one stack with a count | The count is announced and the drop target is named |
 | Last item removed | Mark it, collapse the row (about 200 ms), then bring in the empty state (about 220 ms) | Focus moves somewhere useful; Undo restores the row |
+| Dragging one row | Lift it slightly (shadow, scale up to about 1.02) while the others open the gap | Escape returns it to its origin; move up/down buttons do the same job |
+| Several notices | Stack them behind the newest and expand on hover, focus or tap | An error or an Undo is never buried; timers pause while expanded |
 | Rare completion | A small burst that fades within about 400 ms | Decorative only; skip it for repeated tasks |
 
 Dock-style magnification suits a small pointer-driven launcher, not primary navigation. Blurring the surroundings to isolate one figure suits a demo or a guided step; in a working dashboard it hides data people need. The timings are starting values taken from on-screen labels in demos, so tune them in the product.
+
+### Numbers that change
+
+Pick the treatment from the unit and how often it changes, not from a catalog of effects. The value in the data is always the final one; the animation only catches up with it.
+
+| The number is | Use | Avoid |
+|---|---|---|
+| Read or compared often (table, price, balance) | Instant swap with tabular figures; at most a brief tint on the changed cell | Rolling digits on every refresh |
+| Changed by the person (quantity, stepper, like) | Short roll in the direction of the change | Counting through every value in between |
+| A rare milestone | One count-up or odometer, under about 1 s | Replaying it on each visit |
+| A share of a known limit | Bar or ring plus the figure and its unit | A gauge for a value with no maximum |
+| Time left | Clock digits in fixed-width slots | Flip cards that lag behind the real time |
+
+Test `99 → 100` (a new digit must not shove its neighbors), `0 → -1`, regional decimals (`1.234,5` and `1,234.5`), and five changes in one second: the display must land on the last value. Screen readers get the settled value once, not each step.
+
+### Waiting
+
+Choose by what is known: final layout known → skeleton; neither shape nor duration → one quiet indeterminate indicator with a verb ("Exporting"); real measured progress → a percentage. Never animate an invented percentage. Name separate stages separately (processing is not saved), show done only after the real response, and rehearse the failure at each stage.
+
+### Micro-interaction card
+
+Before building or requesting one, fill in seven lines: **trigger**, **initial state**, **response** (property, duration, curve), **success**, **error**, **interruption** (second press, reversal, leaving) and **accessible equivalent** (keyboard, touch, reduced motion). Put the confirmation next to the object that changed. If a line is blank, the interaction is not designed yet. A prompt copied from a gallery usually covers only the first three.
 
 ## 4. Performance and accessibility rules
 

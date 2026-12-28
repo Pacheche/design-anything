@@ -16,9 +16,13 @@ One primary per section. When sign-in sits beside sign-up, give returning users 
 
 Open [the local simulation](../examples/upload-states.html) with a keyboard and at a narrow width. It never reads files. In production state type and size limits before selection, offer a picker as well as drop, highlight a valid drag target and reset on leave. Show name, size and per-file status. Use measured bytes or an indeterminate stage. Preserve the row when switching to success. Retry only the failed file. Test cancellation, late completion after retry and server-side deduplication separately.
 
+## Act, undo and fail
+
+Open [the local simulation](../examples/action-states.html) with a keyboard and at 320 px. For a reversible, low-risk action, act at once and offer Undo beside the object instead of asking "Are you sure?". Keep confirmation for what cannot be undone or affects other people. Three checks decide whether it holds: a second press does not repeat the action, a server failure restores the previous state and says so, and Undo puts the item back in its original position with focus on something useful. Keep Undo available long enough for someone using a keyboard or a screen reader, and do not let a new notice remove it.
+
 ## Product and action hierarchy
 
-Group name with category and price with the buying action. Keep fees and installments visible before commitment. Let the discount support the price. Confirm an add with the updated count. A short centered title can work. Give paragraphs a stable reading edge in the language direction. Use common baselines for mixed sizes and align comparable quantities by decimal or trailing edge, keeping units attached.
+Group name with category and price with the buying action. Keep fees and installments visible before commitment. Let the discount support the price. Confirm an add with the updated count. On a slow network show name, price and availability first, with reserved space for the photo; people can decide before it arrives. A short centered title can work. Give paragraphs a stable reading edge in the language direction. Use common baselines for mixed sizes and align comparable quantities by decimal or trailing edge, keeping units attached.
 
 ## Redesign a dashboard
 

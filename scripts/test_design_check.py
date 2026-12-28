@@ -114,6 +114,37 @@ button:focus-visible { outline: 2px solid currentColor; }
         rules = {f.rule for f in design_check.scan_file(p)}
         self.assertEqual(rules, {"no-100vw", "no-transition-all"})
 
+    def test_paste_block_only_when_handler_just_cancels(self) -> None:
+        blocked = (
+            '<input onpaste="return false">',
+            '<input onpaste="event.preventDefault()">',
+            '<input onPaste={(e) => e.preventDefault()} />',
+            '<input onPaste={e => {\n  e.preventDefault();\n}} />',
+            '<input onPaste={() => false} />',
+            '<input onPaste={() => { return false; }} />',
+            '<input onPaste={function () { return false; }} />',
+            '<input onPaste={(e: React.ClipboardEvent) => { e.stopPropagation(); e.preventDefault(); }} />',
+            '<input onPaste={(e) => { e.preventDefault(); e.stopPropagation(); }} />',
+            '<input @paste.prevent />',
+            '<input v-on:paste.stop.prevent>',
+            '<input on:paste|preventDefault />',
+        )
+        allowed = (
+            '<input onPaste={handlePaste} />',
+            '<input onPaste={(e) => { e.preventDefault(); insert(clean(e)); }} />',
+            '<input onpaste="track()">',
+            '<input onpaste="return false || handle(event)">',
+            '<input onpaste="return false, track()">',
+            '<input onPaste={(e) => e.stopPropagation()} />',
+            '<input onPaste={() => track()} />',
+            '<input @paste.prevent="insertClean" />',
+            '<input on:paste|preventDefault={insertClean} />',
+            '<input onpaste="' + " " * 5000 + 'x">',
+        )
+        for i, src in enumerate(blocked + allowed):
+            rules = {f.rule for f in design_check.scan_file(self.write(f"p{i}.tsx", src))}
+            self.assertEqual("no-paste-block" in rules, src in blocked, src)
+
     def test_empty_folder_returns_2(self) -> None:
         buf = StringIO()
         old = sys.stdout

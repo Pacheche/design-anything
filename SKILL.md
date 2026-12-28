@@ -2,7 +2,7 @@
 name: design-anything
 description: "Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything."
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   author: Pacheche
   source: https://github.com/Pacheche/design-anything
 ---
@@ -53,7 +53,7 @@ Every surface has a job that sets how much expression belongs on screen:
 - **Read** (docs, articles, changelog, help): the visitor understands. Measure (60–75 ch), typographic rhythm and navigation lead.
 - **Experience** (portfolio, gallery, interactive showcase, 3D scroll): the work leads from the first screen; chrome recedes.
 
-For sign-in, paired actions, uploads, purchasing, menus or data entry, use [task rehearsals](references/task-rehearsals.md) to test the primary action, partial failure and recovery before styling. When a finished screen still feels cheap, check how its states connect in `references/motion-and-interaction.md` (section 3).
+For sign-in, paired actions, uploads, purchasing, comparisons, undoable actions, menus or data entry, use [task rehearsals](references/task-rehearsals.md) to test the primary action, partial failure and recovery before styling. When a finished screen still feels cheap, check how its states connect in `references/motion-and-interaction.md` (section 3).
 
 ## Workflow
 

@@ -44,6 +44,16 @@ RE_ZOOM_DISABLE = re.compile(
     re.IGNORECASE,
 )
 RE_INLINE_SCALE_ZERO = re.compile(r"scale\(\s*0(?:\.0+)?\s*\)", re.IGNORECASE)
+# Only handlers that do nothing but cancel; editors that cancel and insert their own text are fine.
+RE_PASTE_BLOCK = re.compile(
+    r"\bonpaste\s*=\s*[\"'{]\s*"
+    r"(?:(?:\(\s*(?:\w+(?:\s*:\s*[\w.<>]+)?\s*)?\)|\w+)\s*=>\s*(?:false\s*\}|(?=\S))|function(?:\s+\w+)?\s*\(\s*(?:\w+\s*)?\)\s*)?"
+    r"(?:(?<=\})|(?:\{\s*)?(?:\w+\.stopPropagation\(\)\s*;\s*)*(?:return\s+false|(?:return\s+)?\w+\.preventDefault\(\))\s*"
+    r"(?:;\s*(?:return\s+false|\w+\.stopPropagation\(\))\s*)*(?:;\s*)?(?:\}\s*)?[\"'}])"
+    r"|(?:@|v-on:)paste(?=[.\w]*\.prevent\b)[.\w]+(?![\w.]|\s*=)"
+    r"|\bon:paste\|(?=[\w|]*preventDefault\b)[\w|]+(?![\w|]|\s*=)",
+    re.IGNORECASE,
+)
 RE_HAS_MOTION = re.compile(r"@keyframes\b|\banimation\s*:|\btransition\s*:", re.IGNORECASE)
 RE_HAS_REDUCED_MOTION = re.compile(r"prefers-reduced-motion", re.IGNORECASE)
 RE_OUTLINE_NONE = re.compile(r"outline\s*:\s*(?:none|0)\b", re.IGNORECASE)
@@ -146,6 +156,20 @@ def scan_file(path: Path) -> list[Finding]:
                     stripped[:120],
                 )
             )
+
+    for m in RE_PASTE_BLOCK.finditer(text):
+        ln = line_number_at(text, m.start())
+        if lines[ln - 1].strip().startswith(("//", "/*", "*", "<!--", "{/*")):
+            continue
+        findings.append(
+            Finding(
+                file_str,
+                ln,
+                "no-paste-block",
+                "Never block paste; it breaks password managers and long codes.",
+                lines[ln - 1].strip()[:120] if ln <= len(lines) else "",
+            )
+        )
 
     for m in RE_OVERFLOW_X_HIDDEN_ROOT.finditer(text):
         ln = line_number_at(text, m.start())

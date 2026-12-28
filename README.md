@@ -51,7 +51,7 @@ The skill loads references on demand so context stays lean:
 
 ## Static Floor checker
 
-`scripts/design_check.py` (Python 3, zero dependencies) checks HTML, CSS, SCSS, JSX, TSX, Vue and Svelte files against non-negotiable Floor rules (`transition: all`, layout-property transitions, `100vw` / `w-screen`, `overflow-x: hidden` on `html/body`, `scale(0)` pop-ins, disabled zoom, missing `:focus-visible` and missing `prefers-reduced-motion`):
+`scripts/design_check.py` (Python 3, zero dependencies) checks HTML, CSS, SCSS, JSX, TSX, Vue and Svelte files against non-negotiable Floor rules (`transition: all`, layout-property transitions, `100vw` / `w-screen`, `overflow-x: hidden` on `html/body`, `scale(0)` pop-ins, disabled zoom, blocked paste, missing `:focus-visible` and missing `prefers-reduced-motion`):
 
 ```bash
 python3 scripts/design_check.py src/

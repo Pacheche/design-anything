@@ -8,7 +8,7 @@ Never claim a design looks good from source code alone. Verify both the static F
 python3 <skill folder>/scripts/design_check.py <files or folders>
 ```
 
-(On Windows, use `py`.) Exit `0` means no Floor violations found; exit `1` lists concrete `file:line` findings to fix before shipping. It checks mechanical rules (such as `transition: all`, layout-property animations, `100vw`, `overflow-x: hidden` on root, literal colors outside token declarations, missing `:focus-visible` or `prefers-reduced-motion`). Zero hits never replaces looking at the render.
+(On Windows, use `py`.) Exit `0` means no Floor violations found; exit `1` lists concrete `file:line` findings to fix before shipping. It checks mechanical rules (such as `transition: all`, layout-property animations, `100vw`, `overflow-x: hidden` on root, literal colors outside token declarations, blocked paste, missing `:focus-visible` or `prefers-reduced-motion`). Zero hits never replaces looking at the render.
 
 ## 2. Render and inspect in a real browser
 

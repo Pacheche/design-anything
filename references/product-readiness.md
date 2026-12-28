@@ -19,13 +19,14 @@ Hiding a button is presentation. The server decides.
 
 | Area | Try | Expected |
 |---|---|---|
-| Ownership | Replace a record ID with one from a second test account | Rejected, with no hint about the other record |
+| Ownership | For each operation (read, edit, delete, export), replace a record ID with one from a second test account | Rejected every time, with no hint about the other record |
 | Roles | Open an admin route signed out and as a normal user; add a role or unknown field to sign-up or edit | Rejected on the server; only allowed fields are stored |
 | Data | Read each table signed out and as another account | Row-level rules, or the equivalent, deny it |
 | Secrets | Search the published bundle and the Git history for private keys | None. A key that was exposed gets rotated; deleting the file is not enough |
 | Payment | Change the price, send a negative quantity, reuse a coupon in parallel requests, send an unsigned payment notice | The server computes the total, redeems once and verifies the notice with the provider |
 | Input | Markup in a name, query syntax in a search, a file with a misleading extension | Escaped, parameterized, checked by actual type and size |
 | Access | Repeat wrong codes and passwords | Attempts are limited and the person can still recover the account |
+| Mass sign-up | Create many accounts from one script and copy content with each | Sign-ups and copies are limited on the server; a CAPTCHA alone is not the limit |
 | Assistant | Ask it to ignore its instructions or show other people's records | It can only reach what the signed-in person can reach |
 | Failure | Force a server error | A useful message, no stack trace, query or key |
 
