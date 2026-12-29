@@ -32,6 +32,9 @@ For recreating an authorized live site as a standalone Next.js/web app, inspect 
 ### Uizze MCP (`uizze/uizze`, optional)
 - Optional external library (`https://uizze.com/mcp`) for browsing real-world web and iOS product screens and design packs. Never block local design work on an account or paid MCP connection.
 
+### OpenUI (`openui.lol`, optional)
+- Searchable gallery of real app screens and flows, with an MCP connection; it needs an account and has paid plans. Use it to compare how several products solve the same step, then design your own answer. Skip it when the user has no account.
+
 ### OpenDesign (`nexu-io/open-design`, optional)
 - Optional open-source, local-first collaborative AI design workspace (Apache-2.0) for building and reviewing prototypes, websites, apps, dashboards, slides and motion with a team on a shared design system.
 

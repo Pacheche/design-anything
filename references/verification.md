@@ -21,6 +21,10 @@ Use Playwright CLI (`playwright-cli`), or whatever browser tool is available in 
 
 If no browser or renderer is available in the environment, explicitly list every visual and runtime check under `Not checked:` in your handoff.
 
+### When the render is correct but not good enough
+
+Do not restyle everything at once. Name the three weakest things in the screenshot, fix only the worst, and capture the same viewport again. Look at both images side by side and keep the change only if the new one is clearly better for the task; otherwise undo it. After two rounds without a visible gain, stop polishing: the problem is the composition, the content or the direction, so go back to that.
+
 ## 3. Final anti-slop pass
 
 After the build passes visual verification, optionally run `unslop-anything` in **detect** mode (or full pass on heavy redesigns) to catch any residual generic AI patterns in copy, chrome or code.
