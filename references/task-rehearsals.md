@@ -12,6 +12,15 @@ On a phone, when provider sign-in is supported and most people use it, lead with
 
 One primary per section. When sign-in sits beside sign-up, give returning users a quiet but visible button and newcomers the filled one. Name the gain when it is true: verb, product, value ("Prueba Nova gratis" says more than "Registrarse"). Keep one grammatical voice across the interface: in Spanish do not pair an infinitive ("Ingresar") with an imperative ("Prueba"), and do not mix tú, vos and usted. Prefer the shorter label when both mean the same ("Ingresar" over "Iniciar sesión"), then test the bar at 320 px.
 
+## Steps, a detail and the way back
+
+Open [the local simulation](../examples/step-flow.html) with a keyboard, by touch and at 320 px. It covers four moments:
+
+- **Between steps:** keep the primary action in the same place and say where the person is ("Step 2 of 3"). If the action is pinned at the bottom, reserve its height so it never covers content, and keep it clear of the keyboard and safe area.
+- **Something is missing:** put the reason beside the button ("Choose a time to continue") and link it with `aria-describedby`. Prefer `aria-disabled="true"` to `disabled` here so the button stays focusable; the handler must block the action and take the person to what is missing.
+- **Choosing:** show the selection with a check and a thicker border as well as color, and reserve space for both so nothing shifts.
+- **Going back:** return to the same scroll position, filters and loaded items, with focus on the item that was opened. If that item is gone, focus the nearest one or the list heading.
+
 ## Two uploads, one failure
 
 Open [the local simulation](../examples/upload-states.html) with a keyboard and at a narrow width. It never reads files. In production state type and size limits before selection, offer a picker as well as drop, highlight a valid drag target and reset on leave. Show name, size and per-file status. Use measured bytes or an indeterminate stage. Preserve the row when switching to success. Retry only the failed file. Test cancellation, late completion after retry and server-side deduplication separately.

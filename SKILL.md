@@ -2,7 +2,7 @@
 name: design-anything
 description: "Design and build high-craft interfaces from scratch or through full redesigns: websites, landing pages, web and mobile apps, design systems (DESIGN.md), components, micro-interactions, scroll-driven 3D sites, HTML presentations and editorial or architecture diagrams. Gives coding agents art direction, design-engineering craft, prototyping workbenches and browser verification. For removing AI slop from existing work, pair with unslop-anything."
 metadata:
-  version: "0.10.0"
+  version: "0.11.0"
   author: Pacheche
   source: https://github.com/Pacheche/design-anything
 ---
@@ -53,11 +53,11 @@ Every surface has a job that sets how much expression belongs on screen:
 - **Read** (docs, articles, changelog, help): the visitor understands. Measure (60–75 ch), typographic rhythm and navigation lead.
 - **Experience** (portfolio, gallery, interactive showcase, 3D scroll): the work leads from the first screen; chrome recedes.
 
-For sign-in, paired actions, uploads, purchasing, comparisons, undoable actions, menus or data entry, use [task rehearsals](references/task-rehearsals.md) to test the primary action, partial failure and recovery before styling. When a finished screen still feels cheap, check how its states connect in `references/motion-and-interaction.md` (section 3).
+For sign-in, paired actions, multi-step flows, lists with a detail view, uploads, purchasing, comparisons, undoable actions, menus or data entry, use [task rehearsals](references/task-rehearsals.md) to test the primary action, partial failure and recovery before styling. When a finished screen still feels cheap, check how its states connect in `references/motion-and-interaction.md` (section 3).
 
 ## Workflow
 
-1. **Guided intake (read first, never guess on a thin prompt).** Inspect existing brand files, `DESIGN.md`, theme tokens, component libraries and real assets first. Whenever key information is missing (goal, audience, real assets/proof, tone, platform or constraints), stop and ask **at most 4 plain-language questions** with **numbered choices and one (Recommended) option** so even users who do not know design terminology can steer the result cleanly. Skip waiting only when all details are present or the user explicitly said "just decide and build it".
+1. **Guided intake (read first, never guess on a thin prompt).** Inspect existing brand files, `DESIGN.md`, theme tokens, component libraries and real assets first. Whenever key information is missing (goal, audience, real assets/proof, tone, platform or constraints), stop and ask **at most 4 plain-language questions** with **numbered choices and one (Recommended) option** so even users who do not know design terminology can steer the result cleanly. Skip waiting only when all details are present or the user explicitly said "just decide and build it". When the request is only "make it nicer", list named changes someone can check ("days left leads the screen; type goes from 12 sizes to 4"), keep the data identical and apply them one at a time.
 2. **Define the direction (`references/direction-and-systems.md`).** Name the product's job in one sentence, define the surface mode, and for new looks propose **three genuinely different directions** (different material, type character and hero structure, not three tints of the same layout). Wait for the user's pick unless they said "just do it".
 3. **Establish or reuse tokens.** Work through the project's existing design system when one exists. For greenfield work, write a compact token layer (`:root` CSS variables or `DESIGN.md`: primitive → semantic → component) before writing screens.
 4. **Build hero or core flow first.** Design around real content, real product screenshots and real data. Never invent testimonials, metrics, logos or claims.

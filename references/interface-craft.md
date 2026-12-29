@@ -19,7 +19,7 @@ Apply these design-engineering standards while building and polishing any web or
 
 - **Perceptual ramps:** define ramps in `oklch()` so lightness steps feel even across hues. Give dark mode its own values instead of inverting the light ones (see Dark mode below).
 - **Semantic discipline:** reserve the primary accent for primary actions, active selection and focal moments. Status colors must tell the truth (red = error/destructive, amber = warning, green = positive).
-- **Contrast:** verify WCAG 2.2 AA (`4.5:1` normal text, `3:1` large text and UI controls/borders) in both light and dark themes. Set `color-scheme: light dark` on `<html>` so scrollbars and native controls match.
+- **Contrast:** verify WCAG 2.2 AA (`4.5:1` normal text, `3:1` large text and UI controls/borders) in both light and dark themes and in every state: a hover fill that turns lighter can lose its white label. Set `color-scheme: light dark` on `<html>` so scrollbars and native controls match.
 
 ### Dark mode
 
@@ -47,6 +47,7 @@ Percentages and hex values here are starting points: tune them to the brand, fon
 - **Keyboard & focus:** every interactive control is reachable via `Tab`, operates via `Enter`/`Space`/arrows where standard, restores focus when dialogs/popovers close, and shows an instant, high-contrast `:focus-visible` ring.
 - **Fields before the error:** show password rules from the start, allow paste and password managers, and offer a reveal button that names its state. Mark whichever is the minority, optional or required, in words. Put the expected format in persistent help text ("DD/MM/YYYY"), since a placeholder disappears on typing, and accept reasonable variants.
 - **Touch & forms:** minimum `44×44 px` tap targets on mobile; inline, specific error messages tied via `aria-describedby`; `aria-live="polite"` for async status updates.
+- **Buttons:** when no system sets the padding, start near 1:2 (12 px vertical, 24 px horizontal) and adjust to the label and density; icon-only buttons stay square. Touch has no hover, so the resting state must already read as a button and `:active` must answer the press.
 
 ## 6. Product micro-copy
 

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steps, a detail and the way back · State rehearsal</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#132f2a,#ecfaf5);--paper:light-dark(#faf9f4,#11241f);--accent:light-dark(#006453,#8ce6cc);--press:light-dark(#004a3d,#b4f2e0);--line:light-dark(#6f827d,#83a59b)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{overflow-wrap:anywhere;background:var(--paper);color:var(--ink);font:1.05rem/1.55 system-ui;margin:0 auto;padding:6vh 5%;max-width:38rem}
+h1,h2{line-height:1.15;text-wrap:balance}section{border-top:1px solid var(--line);margin-top:2.5rem}
+button{font:inherit;font-weight:600;min-height:48px;padding:12px 24px;background:var(--accent);color:var(--paper);border:2px solid var(--accent);border-radius:.4em;cursor:pointer}
+button.quiet{background:transparent;color:var(--accent)}button:active{background:var(--press);border-color:var(--press);color:var(--paper)}
+@media(hover:hover){button:hover{text-decoration:underline}}
+button[aria-disabled=true]{background:transparent;color:var(--ink);border:2px dashed var(--line);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+fieldset{border:0;padding:0;margin:0;min-height:15rem}legend{font-weight:600;padding:0}
+.option{display:flex;align-items:center;gap:.7em;min-height:48px;margin-top:.5rem;padding:0 1em;border:1px solid var(--line);border-radius:.4em;cursor:pointer}
+.option:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}.option:has(:focus){outline:3px solid var(--accent);outline-offset:3px}
+.option input{position:absolute;opacity:0}.option::before{content:"";width:1.2em;font-weight:700;color:var(--accent)}.option:has(:checked)::before{content:"✓"}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}#reason{min-height:3.1em;margin:.5rem 0}#age{min-height:3.1em;margin:.5rem 0}
+.list{list-style:none;margin:0;padding:0;height:17rem;overflow-y:auto;border:1px solid var(--line)}
+.list button{width:100%;text-align:start;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0}.list button:active{background:var(--press);color:var(--paper)}.list :focus-visible{outline-offset:-3px}
+.check{display:flex;align-items:center;gap:.6em;min-height:48px}
+</style>
+<main><h1>Steps, a detail and the way back</h1><p>Local simulation with sample data. Nothing leaves this page.</p>
+
+<section><h2>Book a visit</h2><p id="where" role="status"></p>
+<form id="flow"><fieldset><legend id="question" tabindex="-1"></legend><div id="options"></div></fieldset>
+<p id="reason"></p><div class="actions"><button id="next" aria-describedby="reason"></button><button class="quiet" type="button" id="prev">Back</button></div></form></section>
+
+<section><h2 id="inbox" tabindex="-1">Messages</h2>
+<p id="age" role="status">Saved 2 hours ago</p>
+<div id="listview"><div class="actions"><button class="quiet" id="refresh">Refresh</button><button id="shownew" hidden>Show 2 new</button></div>
+<label class="check"><input type="checkbox" id="fail">Make the refresh fail</label><ul class="list" id="list"></ul></div>
+<div id="detail" hidden><h3 id="title" tabindex="-1"></h3><p>Sample message text.</p><button class="quiet" id="back">Back to messages</button></div></section>
+
+<details><summary>How to test</summary><p>Press Continue without choosing: focus goes to the options and the step does not change. Move through the steps: Continue stays in the same place. Open message 20 and go back: same scroll position, focus on message 20. Refresh and open a message while it loads: rows do not move until you press Show 2 new. Make the refresh fail: the saved messages stay with their age.</p></details></main>
+<script>
+const $=s=>document.querySelector(s);
+const steps=[['Choose a place','Choose a place to continue.',['North office','South office','Video call']],['Choose a time','Choose a time to continue.',['9:00','11:30','16:00']],['Choose a reminder','Choose a reminder to finish.',['Email','Text message','None']]];
+let step=0;const picked=[];
+const check=()=>{const missing=picked[step]===undefined;$('#next').setAttribute('aria-disabled',missing);$('#reason').textContent=missing?steps[step][1]:''};
+const place=()=>$('#where').textContent=`Step ${step+1} of ${steps.length}`;
+const draw=()=>{const [question,,options]=steps[step];place();$('#question').textContent=question;
+ $('#options').replaceChildren(...options.map((text,i)=>{const label=document.createElement('label'),input=document.createElement('input');label.className='option';input.type='radio';input.name='option';input.checked=picked[step]===i;
+  input.onchange=()=>{picked[step]=i;place();check()};label.append(input,text);return label}));
+ $('#next').textContent=step<steps.length-1?'Continue':'Book visit';$('#prev').hidden=step===0;check()};
+$('#flow').onsubmit=e=>{e.preventDefault();if(picked[step]===undefined){$('#options input').focus();return}
+ if(step<steps.length-1){step++;draw();$('#question').focus()}else $('#where').textContent='Sample visit ready. Nothing was sent.'};
+$('#prev').onclick=()=>{step--;draw();$('#question').focus()};draw();
+
+let opened,scroll=0;
+const row=text=>{const li=document.createElement('li'),button=li.appendChild(document.createElement('button'));button.textContent=text;
+ button.onclick=()=>{opened=button;scroll=$('#list').scrollTop;$('#title').textContent=text;$('#listview').hidden=true;$('#detail').hidden=false;$('#title').focus()};return li};
+for(let i=1;i<=30;i++)$('#list').append(row('Message '+i));
+$('#back').onclick=()=>{$('#detail').hidden=true;$('#listview').hidden=false;$('#list').scrollTop=scroll;(opened.isConnected?opened:$('#inbox')).focus({preventScroll:true})};
+let loading=false,loaded=false,age='Saved 2 hours ago';
+$('#refresh').onclick=()=>{if(loading)return;loading=true;$('#age').textContent=age+'. Updating…';
+ setTimeout(()=>{loading=false;if($('#fail').checked){$('#age').textContent='Could not update. '+age+'.';return}
+  age='Last updated just now';$('#age').textContent=age;if(!loaded)$('#shownew').hidden=false;loaded=true},1500)};
+$('#shownew').onclick=()=>{$('#list').prepend(row('New message A'),row('New message B'));$('#list').scrollTop=0;$('#shownew').hidden=true;$('#list button').focus()};
+</script></html>

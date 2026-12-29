@@ -66,6 +66,8 @@ Test `99 → 100` (a new digit must not shove its neighbors), `0 → -1`, region
 
 Choose by what is known: final layout known → skeleton; neither shape nor duration → one quiet indeterminate indicator with a verb ("Exporting"); real measured progress → a percentage. Never animate an invented percentage. Name separate stages separately (processing is not saved), show done only after the real response, and rehearse the failure at each stage.
 
+If a saved copy exists, show it at once with its age and a quiet "Updating…" instead of a skeleton. Never let the refresh move what someone is reading or about to tap: update values in place and hold new rows behind a "Show 2 new" button. If the refresh fails, keep the copy and say how old it is. Do not let anyone pay, book or confirm on a saved price, balance or availability until it is checked again.
+
 ### Micro-interaction card
 
 Before building or requesting one, fill in seven lines: **trigger**, **initial state**, **response** (property, duration, curve), **success**, **error**, **interruption** (second press, reversal, leaving) and **accessible equivalent** (keyboard, touch, reduced motion). Put the confirmation next to the object that changed. If a line is blank, the interaction is not designed yet. A prompt copied from a gallery usually covers only the first three.
